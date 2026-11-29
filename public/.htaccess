@@ -1,0 +1,25 @@
+# CHASKI — Apache rules (nginx users: see README, "nginx")
+Options -Indexes
+DirectoryIndex index.php
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS (also behind a proxy that sends X-Forwarded-Proto)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{ENV:HTTPS} !on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Never serve hidden files (except .well-known) or the app folder if it lives in here
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule ^chaski-app(/|$) - [F,L]
+
+  # No .php file is reachable except index.php
+  RewriteCond %{REQUEST_URI} !^/index\.php$
+  RewriteRule \.(php\d?|phtml|phar)$ - [F,L,NC]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L]
+</IfModule>
