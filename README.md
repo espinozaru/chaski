@@ -97,6 +97,11 @@ chaski-app/admin.php, i18n.php    the panel and its translations
 chaski-app/datos/                 created on install: secrets, rules, log (never commit it)
 ```
 
+### Options (`chaski-app/datos/secretos.php`)
+
+- `'home_url' => 'https://your-site.com/chaski/'` — the root of the subdomain redirects there (otherwise it shows "Running.").
+- `'panel_lang' => 'ru'` — default language of the panel (`en`, `ru`, `es`); each visitor can switch it.
+
 ### nginx
 
 ```nginx

@@ -45,6 +45,7 @@ function chaski_secretos(bool $recargar = false): array
         $s = array_map('strval', (is_array($l) ? $l : [])) + [
             'app_id' => '', 'app_secret' => '', 'verify_token' => '', 'user_token' => '',
             'page_token' => '', 'page_id' => '', 'ig_user_id' => '', 'ig_username' => '', 'graph_url' => '', 'admin_hash' => '',
+            'home_url' => '', 'panel_lang' => '',
         ];
     }
     return $s;
@@ -373,6 +374,12 @@ function chaski_peticion(): void
         return;
     }
     if ($ruta === '/') {
+        // Optional: send visitors of the root to your own page about CHASKI (datos/secretos.php → 'home_url' => 'https://…').
+        $home = chaski_secretos()['home_url'];
+        if (preg_match('~^https://\S+$~', $home)) {
+            header('Location: ' . $home, true, 301);
+            return;
+        }
         // Health check only: shows no data.
         header('Content-Type: text/html; charset=utf-8');
         echo "<!doctype html><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><title>CHASKI</title>"
