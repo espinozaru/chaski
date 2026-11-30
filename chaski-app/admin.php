@@ -716,18 +716,27 @@ function chaski_admin(string $ruta, string $metodo): void
         $html = '<div class="head"><form method="get" action="/admin/reglas" class="row" style="flex:1;max-width:520px"><div class="field" style="flex:1">' . adm_icon('search')
             . '<input type="search" name="q" value="' . adm_e($q) . '" placeholder="' . adm_e(t('Search rules')) . '"></div></form>'
             . '<a class="btn" style="margin-top:0" href="/admin/regla">' . adm_icon('plus') . t('New rule') . '</a></div><div class="stack">';
-        $n = 0;
-        foreach ($reglas as $i => $r) {
-            $hay = $q === '' || str_contains(chaski_norm(($r['nombre'] ?? '') . ' ' . implode(' ', (array) ($r['palabras'] ?? []))), chaski_norm($q));
-            if ($hay) {
-                $html .= $tarjeta($i, $r, '/admin/reglas');
-                $n++;
+        // las más nuevas primero, en páginas de 20 (Denis, 30.11.2026)
+        $hits = [];
+        foreach (array_reverse($reglas, true) as $i => $r) {
+            if ($q === '' || str_contains(chaski_norm(($r['nombre'] ?? '') . ' ' . implode(' ', (array) ($r['palabras'] ?? []))), chaski_norm($q))) {
+                $hits[$i] = $r;
             }
         }
-        if ($n === 0) {
+        $por = 20;
+        $pags = max(1, (int) ceil(count($hits) / $por));
+        $pag = min($pags, max(1, (int) ($_GET['p'] ?? 1)));
+        foreach (array_slice($hits, ($pag - 1) * $por, $por, true) as $i => $r) {
+            $html .= $tarjeta($i, $r, '/admin/reglas');
+        }
+        if ($hits === []) {
             $html .= '<div class="card"><p style="margin:0">' . t('No rules yet.') . '</p></div>';
         }
-        adm_shell('reglas', t('Rules'), $html . '</div>');
+        $link = static fn (int $p) => '/admin/reglas?' . http_build_query(array_filter(['q' => $q, 'p' => $p > 1 ? $p : null]));
+        $html .= '</div>' . ($pags > 1 ? '<div class="pager"><span>' . count($hits) . ' · ' . t('Page') . ' ' . $pag . ' / ' . $pags . '</span><span class="row">'
+            . ($pag > 1 ? '<a class="btn ghost sm" href="' . adm_e($link($pag - 1)) . '">← ' . t('Previous') . '</a>' : '')
+            . ($pag < $pags ? '<a class="btn ghost sm" href="' . adm_e($link($pag + 1)) . '">' . t('Next') . ' →</a>' : '') . '</span></div>' : '');
+        adm_shell('reglas', t('Rules'), $html);
         return;
     }
 
