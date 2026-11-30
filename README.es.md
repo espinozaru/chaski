@@ -96,4 +96,6 @@ Registro y errores: `/admin/` → Últimos envíos.
 
 ## Licencia
 
+CHASKI es un proyecto independiente y no está afiliado, respaldado ni patrocinado por ManyChat, Inc. ni Meta Platforms, Inc. ManyChat, Instagram y Meta son marcas de sus respectivos dueños y se mencionan solo para describir con qué funciona CHASKI y en qué se diferencia.
+
 MIT © 2026 Denis Espinoza — [espinoza.ru](https://espinoza.ru). Úsalo, cámbialo y compártelo. Sin garantía: tú respondes de cumplir las condiciones de Meta y las leyes de tu país.

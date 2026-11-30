@@ -123,4 +123,6 @@ In Russia, mention that Meta is recognised there as an extremist organisation wh
 
 ## Licence
 
+CHASKI is an independent project and is not affiliated with, endorsed by or sponsored by ManyChat, Inc. or Meta Platforms, Inc. ManyChat, Instagram and Meta are trademarks of their respective owners and are mentioned only to describe what CHASKI works with or how it compares.
+
 MIT © 2026 Denis Espinoza — [espinoza.ru](https://espinoza.ru). Use it, change it, share it. No warranty: you are responsible for following Meta's Platform Terms and your local laws.
