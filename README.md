@@ -121,6 +121,16 @@ location ~ \.php$ { deny all; }
 
 In Russia, mention that Meta is recognised there as an extremist organisation when you name Instagram in public texts.
 
+## Alternatives
+
+CHASKI does one job: comment keyword → one DM with a link, on plain PHP hosting. If you need more (funnels, several channels, AI chat), look at other open-source projects:
+
+- [ZernFlow](https://openalternative.co/alternatives/manychat) — automation for Instagram, Facebook, WhatsApp, Telegram and more (MIT).
+- [Botpress](https://github.com/botpress/botpress) — a general chatbot platform with AI.
+- [Typebot](https://github.com/baptisteArno/typebot.io) — a visual conversation builder.
+
+More: [OpenAlternative](https://openalternative.co/alternatives/manychat) · [AlternativeTo](https://alternativeto.net/software/manychat/).
+
 ## Author
 
 **Denis Espinoza** — brand designer from Peru. Studio [espinoza.ru](https://espinoza.ru): brand identity, branding and websites. Free tools for designers and businesses — [kit.espinoza.ru](https://kit.espinoza.ru). Telegram — [@espinozadesign](https://telegram.me/espinozadesign) · Instagram — [@wwwespinozaru](https://instagram.com/wwwespinozaru).

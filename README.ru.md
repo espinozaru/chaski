@@ -96,6 +96,16 @@ Instagram → Настройки → **Сообщения и ответы на �
 
 \* Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена на территории РФ. Упоминая Instagram в публичных текстах в России, добавляйте эту пометку.
 
+## Альтернативы
+
+CHASKI делает одно: слово в комментарии → одно сообщение в директ со ссылкой, на обычном PHP-хостинге. Если нужно больше (воронки, несколько каналов, чат с ИИ), посмотрите другие открытые проекты:
+
+- [ZernFlow](https://openalternative.co/alternatives/manychat) — автоматизация для Instagram, Facebook, WhatsApp, Telegram и других (MIT).
+- [Botpress](https://github.com/botpress/botpress) — платформа чат-ботов с ИИ.
+- [Typebot](https://github.com/baptisteArno/typebot.io) — визуальный конструктор диалогов.
+
+Ещё: [OpenAlternative](https://openalternative.co/alternatives/manychat) · [AlternativeTo](https://alternativeto.net/software/manychat/).
+
 ## Автор
 
 **Денис Эспиноза** — бренд-дизайнер из Перу. Студия [espinoza.ru](https://espinoza.ru): айдентика, брендинг и сайты. Бесплатные инструменты для дизайнеров и бизнеса — [kit.espinoza.ru](https://kit.espinoza.ru). Telegram — [@espinozadesign](https://telegram.me/espinozadesign) · Instagram — [@wwwespinozaru](https://instagram.com/wwwespinozaru).
