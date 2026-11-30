@@ -2,6 +2,8 @@
 
 **Tu propio autoresponder gratis para comentarios de Instagram.** Alguien comenta una palabra clave en tu post → en segundos recibe por mensaje privado tu texto y tu enlace, y su comentario recibe una respuesta pública («Te lo mandé por DM 👆»). En tu propio hosting: unas 1 200 líneas de PHP sencillo, sin servidor de base de datos y sin cuota mensual.
 
+> **Antes de empezar:** CHASKI necesita nociones técnicas básicas: subir archivos a un hosting con PHP y HTTPS y moverse por el panel de desarrolladores de Meta. ¿Dudas? Lee la [ayuda y el glosario](GLOSSARY.md#español) (webhook, tokens, permisos… cada término en una frase) y usa el prompt para la IA.
+
 [English](README.md) · [Русский](README.ru.md) · **¿Perdido? Pega [AI_SETUP_PROMPT.md](AI_SETUP_PROMPT.md) en ChatGPT, Claude o Codex y te guiará paso a paso.**
 
 > Los *chaskis* eran los mensajeros incas que llevaban las noticias corriendo por los Andes.

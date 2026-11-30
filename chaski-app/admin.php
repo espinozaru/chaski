@@ -146,6 +146,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card h3{font-size:18px;font-weight:600}
 .ok h3{color:var(--ok)}.err h3{color:#ff8a8f}.card h3.accent{color:#ff8a8f}
 .card p{margin:4px 0 0;color:var(--soft)}
+.card.warn{background:linear-gradient(90deg,rgba(245,185,65,.14),rgba(245,185,65,.04));border-color:rgba(245,185,65,.7)}
+.warn .ico{background:linear-gradient(160deg,#F9D27A,#E0A12E);color:#1d1503;box-shadow:0 0 22px rgba(245,185,65,.35)}.warn h3{color:var(--warn)}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;color:var(--soft)}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:"Nunito Display",sans-serif;color:#fff;background:var(--ruby)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.gloss h3{font-size:16px;color:var(--accent-light)}.gloss p{font-size:14px}
 .sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
 .sub .card{box-shadow:none;background:rgba(0,0,0,.22)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -236,6 +243,7 @@ function adm_icon(string $n): string
         'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
         'out' => '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
         'search' => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+        'help' => '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 3.8"/><path d="M12 17.2h.01"/>',
     ][$n] ?? '';
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
 }
@@ -283,6 +291,7 @@ function adm_shell(string $activa, string $titulo, string $contenido, int $regla
         . $item('/admin/probar', 'probar', 'test', t('Test'))
         . $item('/admin/registro', 'registro', 'log', t('Log'))
         . $item('/admin/conexion', 'conexion', 'link', t('Connect to Meta'))
+        . $item('/admin/ayuda', 'ayuda', 'help', t('Help'))
         . '</nav><div class="foot"><span>' . t('Open source · MIT') . '</span>' . adm_langs() . '</div></aside>'
         . '<main class="main"><div class="bar"><h1>' . adm_e($titulo) . '</h1>'
         . '<div class="who"><span>' . adm_e($user) . '<small>' . t('Your rules, your server, your data.') . '</small></span><img src="/assets/chaski-mark.webp" alt=""></div>'
@@ -294,7 +303,8 @@ function adm_shell(string $activa, string $titulo, string $contenido, int $regla
 function adm_auth(string $titulo, string $sub, string $form): void
 {
     adm_pagina($titulo, '<main class="auth"><section class="l"><span class="kicker">CHASKI · ' . t('Open source · MIT') . '</span>'
-        . '<h2>' . t('Your own comment-to-DM autoresponder for Instagram.') . '</h2><p>' . t('Someone comments a keyword under your post and gets your link in their DM within seconds. On your own server, without a subscription.') . '</p></section>'
+        . '<h2>' . t('Your own comment-to-DM autoresponder for Instagram.') . '</h2><p>' . t('Someone comments a keyword under your post and gets your link in their DM within seconds. On your own server, without a subscription.') . '</p>'
+        . '<p style="margin-top:18px"><a class="btn ghost" href="/admin/ayuda">' . adm_icon('help') . t('What you need to know') . '</a></p></section>'
         . '<section class="r"><div class="box"><a class="logo" href="/admin/"><img src="/assets/chaski-mark.webp" alt=""><b>CHASKI</b></a>'
         . '<h1>' . adm_e($titulo) . '</h1><p>' . $sub . '</p>' . $form . '<div class="row" style="justify-content:center;margin-top:22px">' . adm_langs() . '</div></div></section></main>');
 }
@@ -393,6 +403,25 @@ function adm_estado(string $tipo, string $icono, string $titulo, string $texto, 
     return '<section class="card st ' . $tipo . '"><div class="ico">' . adm_icon($icono) . '</div><div><h3>' . $titulo . '</h3><p>' . $texto . '</p>' . $extra . '</div></section>';
 }
 
+/** «Помощь»: antes de empezar, el minicurso en 5 pasos y el glosario (help.php, el mismo texto que GLOSSARY.md) */
+function adm_ayuda(): string
+{
+    $h = require __DIR__ . '/help.php';
+    $l = adm_lang();
+    $pasos = '';
+    foreach ($h['course']['steps'] as $s) {
+        $pasos .= '<li>' . adm_e($s[$l]) . '</li>';
+    }
+    $glos = '';
+    foreach ($h['glossary'] as $g) {
+        $glos .= '<div class="card"><h3>' . adm_e($g['term'][$l]) . '</h3><p>' . adm_e($g['def'][$l]) . '</p></div>';
+    }
+    return '<div class="stack">' . adm_estado('warn', 'help', adm_e($h['before']['title'][$l]), adm_e($h['before']['text'][$l]),
+            '<div class="row"><a class="btn" href="https://github.com/espinozaru/chaski/blob/main/AI_SETUP_PROMPT.md" target="_blank" rel="noopener">' . t('AI setup prompt') . ' ↗</a></div>')
+        . '<section class="card"><h3 class="accent">' . adm_e($h['course']['title'][$l]) . '</h3><ol class="steps">' . $pasos . '</ol></section>'
+        . '<div><div class="head"><h2>' . t('Glossary') . '</h2></div><div class="gloss">' . $glos . '</div></div></div>';
+}
+
 function chaski_admin(string $ruta, string $metodo): void
 {
     if (!is_dir(CHASKI_DATOS)) {
@@ -406,6 +435,17 @@ function chaski_admin(string $ruta, string $metodo): void
     if ($metodo === 'POST' && !(is_string($_POST['csrf'] ?? null) && hash_equals((string) $_SESSION['csrf'], $_POST['csrf']))) {
         http_response_code(403);
         adm_auth('CHASKI', t('The page expired.'), '<a class="btn" href="/admin/">' . t('Open it again') . ' ' . adm_icon('arrow') . '</a>');
+        return;
+    }
+
+    // ---------- Help: open to everyone, also before installing or logging in ----------
+    if ($ruta === '/admin/ayuda' && $metodo === 'GET') {
+        if (!empty($_SESSION['dentro']) && $s['admin_hash'] !== '') {
+            adm_shell('ayuda', t('Help'), adm_ayuda());
+        } else {
+            adm_pagina(t('Help'), '<main class="main" style="max-width:1100px;margin:0 auto"><div class="bar"><a class="logo" href="/admin/" style="padding:0"><img src="/assets/chaski-mark.webp" alt=""><b>CHASKI</b></a>'
+                . '<h1 style="margin-left:18px">' . t('Help') . '</h1>' . adm_langs() . '</div>' . adm_ayuda() . '<a class="btn ghost" href="/admin/">← CHASKI</a></main>');
+        }
         return;
     }
 

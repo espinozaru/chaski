@@ -2,6 +2,8 @@
 
 **Your own free Instagram comment-to-DM autoresponder.** Someone comments a keyword on your post → they get your text and link in a private message within seconds, and their comment gets a public reply ("Sent you a DM 👆"). Self-hosted, about 1 200 lines of plain PHP, no database server, no monthly fee.
 
+> **Before you start:** CHASKI needs basic technical skills — uploading files to a PHP hosting with HTTPS and finding your way around Meta's developer dashboard. Not sure? Read the [help and glossary](GLOSSARY.md) (webhook, tokens, permissions… explained in one line each) and use the AI setup prompt.
+
 [Русский](README.ru.md) · [Español](README.es.md) · **Lost? Paste [AI_SETUP_PROMPT.md](AI_SETUP_PROMPT.md) into ChatGPT, Claude or Codex and it will guide you step by step.**
 
 > *Chaski* were the Inca relay messengers who ran messages across the Andes.

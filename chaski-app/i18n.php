@@ -19,6 +19,9 @@ return [
         'No active rule matches this text.' => 'No active auto-reply matches this text.',
     ],
     'ru' => [
+        'Help' => 'Помощь',
+        'Glossary' => 'Глоссарий',
+        'What you need to know' => 'Что нужно знать',
         'This server is already connected to another Meta app. Use its App ID and App Secret.' => 'Этот сервер уже подключён к другому приложению Meta. Введите его App ID и App Secret.',
         'Overview' => 'Обзор',
         'Test' => 'Проверка',
@@ -150,6 +153,9 @@ return [
         'Copy' => 'Копировать',
     ],
     'es' => [
+        'Help' => 'Ayuda',
+        'Glossary' => 'Glosario',
+        'What you need to know' => 'Qué necesitas saber',
         'This server is already connected to another Meta app. Use its App ID and App Secret.' => 'Este servidor ya está conectado a otra app de Meta. Usa su App ID y App Secret.',
         'Overview' => 'Resumen',
         'Test' => 'Prueba',
