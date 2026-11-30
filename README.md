@@ -121,6 +121,10 @@ location ~ \.php$ { deny all; }
 
 In Russia, mention that Meta is recognised there as an extremist organisation when you name Instagram in public texts.
 
+## Author
+
+**Denis Espinoza** — brand designer from Peru. Studio [espinoza.ru](https://espinoza.ru): brand identity, branding and websites. Free tools for designers and businesses — [kit.espinoza.ru](https://kit.espinoza.ru). Telegram — [@espinozadesign](https://telegram.me/espinozadesign) · Instagram — [@wwwespinozaru](https://instagram.com/wwwespinozaru).
+
 ## Licence
 
 CHASKI is an independent project and is not affiliated with, endorsed by or sponsored by ManyChat, Inc. or Meta Platforms, Inc. ManyChat, Instagram and Meta are trademarks of their respective owners and are mentioned only to describe what CHASKI works with or how it compares.

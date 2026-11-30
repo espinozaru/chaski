@@ -94,6 +94,10 @@ Registro y errores: `/admin/` → Últimos envíos.
 
 > **Respuestas automáticas en Instagram.** Si comentas una palabra clave en una publicación de @tucuenta, nuestra herramienta CHASKI te envía automáticamente un mensaje privado con el material o el enlace y responde a tu comentario en público. A través de la API oficial de Instagram tratamos tu identificador de Instagram, tu usuario, el texto de tu comentario o mensaje y, solo después de que nos escribas, si sigues la cuenta. Guardamos un registro de envíos (fecha, palabra, usuario, resultado) durante 90 días. No usamos estos datos para publicidad ni los cedemos a terceros. Para borrar tus datos, escribe a tu@tudominio.com.
 
+## Autor
+
+**Denis Espinoza** — diseñador de marca peruano. Estudio [espinoza.ru](https://espinoza.ru): identidad, branding y sitios web. Herramientas gratis para diseñadores y negocios — [kit.espinoza.ru](https://kit.espinoza.ru). Telegram — [@espinozadesign](https://telegram.me/espinozadesign) · Instagram — [@wwwespinozaru](https://instagram.com/wwwespinozaru).
+
 ## Licencia
 
 CHASKI es un proyecto independiente y no está afiliado, respaldado ni patrocinado por ManyChat, Inc. ni Meta Platforms, Inc. ManyChat, Instagram y Meta son marcas de sus respectivos dueños y se mencionan solo para describir con qué funciona CHASKI y en qué se diferencia.

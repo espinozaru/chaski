@@ -96,6 +96,10 @@ Instagram → Настройки → **Сообщения и ответы на �
 
 \* Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена на территории РФ. Упоминая Instagram в публичных текстах в России, добавляйте эту пометку.
 
+## Автор
+
+**Денис Эспиноза** — бренд-дизайнер из Перу. Студия [espinoza.ru](https://espinoza.ru): айдентика, брендинг и сайты. Бесплатные инструменты для дизайнеров и бизнеса — [kit.espinoza.ru](https://kit.espinoza.ru). Telegram — [@espinozadesign](https://telegram.me/espinozadesign) · Instagram — [@wwwespinozaru](https://instagram.com/wwwespinozaru).
+
 ## Лицензия
 
 CHASKI — независимый проект и не связан с ManyChat, Inc. или Meta Platforms, Inc., не одобрен и не спонсируется ими. ManyChat, Instagram и Meta — товарные знаки их владельцев; они упомянуты только для описания того, с чем работает CHASKI и чем он отличается.
