@@ -71,29 +71,69 @@ function adm_ip(): string
     return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : (string) ($_SERVER['REMOTE_ADDR'] ?? '?');
 }
 
-/** Failed attempts of this IP in the last 15 min. $sumar: true = add one, false = reset. */
+/**
+ * Login protection.
+ * · Per IP: 5 failures in 15 min block that IP.
+ * · Global (attacks from many IPs): 30 failures in 15 min close the login for everyone except trusted IPs, and each new global
+ *   lock lasts twice as long as the previous one (15 min → 30 → 1 h → … → 24 h); the level resets after 24 quiet hours.
+ * · Trusted IPs: the last 5 IPs that logged in with the right password (60 days). They are never hit by the global lock.
+ * · Alert: each global lock sends an email to 'alert_email' in datos/secretos.php (if set).
+ * Returns the number of failures that count for this IP; ≥ 5 means «blocked».
+ */
 function adm_intentos(?bool $sumar = null): int
 {
     $f = CHASKI_DATOS . '/intentos.json';
     $d = is_file($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
+    $fallos = (array) ($d['fallos'] ?? []);
+    $lock = (array) ($d['lock'] ?? []);
+    $conf = (array) ($d['confianza'] ?? []);
     $ahora = time();
-    foreach ($d as $ip => $ts) {
-        $d[$ip] = array_values(array_filter((array) $ts, static fn ($x) => $ahora - (int) $x < 900));
-        if ($d[$ip] === []) {
-            unset($d[$ip]);
+    foreach ($fallos as $ip => $ts) {
+        $fallos[$ip] = array_values(array_filter((array) $ts, static fn ($x) => $ahora - (int) $x < 900));
+        if ($fallos[$ip] === []) {
+            unset($fallos[$ip]);
         }
     }
+    $conf = array_filter($conf, static fn ($x) => $ahora - (int) $x < 60 * 86400);
     $ip = adm_ip();
     if ($sumar === true) {
-        $d[$ip][] = $ahora;
+        $fallos[$ip][] = $ahora;
     } elseif ($sumar === false) {
-        unset($d[$ip]);
+        unset($fallos[$ip]);
+        $conf[$ip] = $ahora;                       // login correcto: IP de confianza
+        arsort($conf);
+        $conf = array_slice($conf, 0, 5, true);
     }
-    file_put_contents($f, json_encode($d), LOCK_EX);
+    $total = array_sum(array_map('count', $fallos));
+    if ($total >= 30 && $ahora >= (int) ($lock['until'] ?? 0)) {
+        $nivel = $ahora - (int) ($lock['until'] ?? 0) < 86400 ? (int) ($lock['level'] ?? 0) + 1 : 1;
+        $dur = min(86400, 900 * 2 ** ($nivel - 1));
+        $lock = ['until' => $ahora + $dur, 'level' => $nivel];
+        adm_alerta($dur, count($fallos), $total);
+        $fallos = [];                              // the lock replaces the counted failures
+    }
+    file_put_contents($f, json_encode(['fallos' => $fallos, 'lock' => $lock, 'confianza' => $conf]), LOCK_EX);
     @chmod($f, 0600);
-    // also a cap for attacks spread over many IPs: 30 failures in 15 min from anywhere closes the door for everyone
-    $total = array_sum(array_map('count', $d));
-    return $total >= 30 ? max(5, count($d[$ip] ?? [])) : count($d[$ip] ?? []);
+    $global = $ahora < (int) ($lock['until'] ?? 0) && !isset($conf[$ip]);
+    return $global ? max(5, count($fallos[$ip] ?? [])) : count($fallos[$ip] ?? []);
+}
+
+/** email when the login is closed for everyone (datos/secretos.php → 'alert_email') */
+function adm_alerta(int $dur, int $ips, int $fallos): void
+{
+    $to = (string) (chaski_secretos()['alert_email'] ?? '');
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return;
+    }
+    $host = preg_replace('/[^a-z0-9.-]/i', '', (string) ($_SERVER['HTTP_HOST'] ?? 'chaski'));
+    $min = (int) round($dur / 60);
+    $body = "CHASKI · {$host}\n\n"
+        . "The admin login was closed for {$min} min after {$fallos} failed passwords from {$ips} different IPs in 15 minutes.\n"
+        . "Your bot keeps answering comments. Your trusted IPs (where you logged in before) can still log in.\n\n"
+        . "Вход в панель закрыт на {$min} мин: {$fallos} неверных паролей с {$ips} разных IP за 15 минут.\n"
+        . "Бот продолжает отвечать на комментарии. С ваших доверенных IP (откуда вы уже входили) войти можно.\n";
+    @mail($to, '=?UTF-8?B?' . base64_encode("CHASKI · вход закрыт на {$min} мин") . '?=', $body,
+        "From: CHASKI <chaski@{$host}>\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit");
 }
 
 /* ───────────────────────────── look ───────────────────────────── */
