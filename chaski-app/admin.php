@@ -62,9 +62,13 @@ function adm_csrf(): string
     return '<input type="hidden" name="csrf" value="' . adm_e((string) $_SESSION['csrf']) . '">';
 }
 
+/** IP of the visitor. Only REMOTE_ADDR by default: headers like X-Real-IP can be invented by anyone. Behind a proxy that sets
+ *  one, name it in datos/secretos.php → 'ip_header' => 'HTTP_X_REAL_IP' (or 'HTTP_CF_CONNECTING_IP' behind Cloudflare). */
 function adm_ip(): string
 {
-    return (string) ($_SERVER['HTTP_X_REAL_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '?');
+    $h = (string) (chaski_secretos()['ip_header'] ?? '');
+    $ip = $h !== '' && preg_match('/^HTTP_[A-Z_]+$/D', $h) ? trim(explode(',', (string) ($_SERVER[$h] ?? ''))[0]) : '';
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : (string) ($_SERVER['REMOTE_ADDR'] ?? '?');
 }
 
 /** Failed attempts of this IP in the last 15 min. $sumar: true = add one, false = reset. */
@@ -87,7 +91,9 @@ function adm_intentos(?bool $sumar = null): int
     }
     file_put_contents($f, json_encode($d), LOCK_EX);
     @chmod($f, 0600);
-    return count($d[$ip] ?? []);
+    // also a cap for attacks spread over many IPs: 30 failures in 15 min from anywhere closes the door for everyone
+    $total = array_sum(array_map('count', $d));
+    return $total >= 30 ? max(5, count($d[$ip] ?? [])) : count($d[$ip] ?? []);
 }
 
 /* ───────────────────────────── look ───────────────────────────── */
@@ -254,6 +260,9 @@ function adm_pagina(string $titulo, string $cuerpo): void
     header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
     header('X-Frame-Options: DENY');
     header('Referrer-Policy: no-referrer');
+    header('X-Content-Type-Options: nosniff');
+    header('Strict-Transport-Security: max-age=31536000');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
     echo '<!doctype html><html lang="' . adm_lang() . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<meta name="robots" content="noindex"><title>' . adm_e($titulo) . ' · CHASKI</title>'
         . '<link rel="preload" href="/assets/nunito-display-600.woff2" as="font" type="font/woff2" crossorigin><style>' . ADM_CSS . '</style></head><body>'

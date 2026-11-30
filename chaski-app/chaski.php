@@ -348,14 +348,26 @@ function chaski_directo(string $igsid, string $texto): array
     return chaski_api('POST', '/' . chaski_pagina() . '/messages', [], ['recipient' => ['id' => $igsid], 'message' => ['text' => $texto]]);
 }
 
+/** an id that came in a webhook: only digits, letters, _ and - (it goes into the path of a Meta API call) */
+function chaski_id_valido(string $id): bool
+{
+    return (bool) preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $id);
+}
+
 function chaski_respuesta_publica(string $commentId, string $texto): array
 {
+    if (!chaski_id_valido($commentId)) {
+        return ['ok' => false, 'data' => [], 'error' => 'invalid comment id'];
+    }
     return chaski_api('POST', '/' . $commentId . '/replies', [], ['message' => $texto]);
 }
 
 /** Perfil de quien escribió (solo funciona después de que esa persona haya mandado un mensaje). */
 function chaski_perfil(string $igsid): array
 {
+    if (!chaski_id_valido($igsid)) {
+        return ['ok' => false, 'data' => [], 'error' => 'invalid user id'];
+    }
     return chaski_api('GET', '/' . $igsid, ['fields' => 'username,is_user_follow_business']);
 }
 
@@ -365,6 +377,7 @@ function chaski_peticion(): void
 {
     header('X-Robots-Tag: noindex, nofollow');
     header('X-Content-Type-Options: nosniff');
+    header('Strict-Transport-Security: max-age=31536000');
     header('Cache-Control: no-store');
     $metodo = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     $ruta = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
@@ -507,7 +520,7 @@ function chaski_comentario(string $cuenta, array $v): void
     $user = (string) ($v['from']['username'] ?? '');
     $texto = (string) ($v['text'] ?? '');
     $media = (string) ($v['media']['id'] ?? '');
-    if ($cid === '' || $uid === '' || $texto === '') {
+    if ($cid === '' || $uid === '' || $texto === '' || !chaski_id_valido($cid) || !chaski_id_valido($uid)) {
         return;
     }
     // Los comentarios de la propia cuenta (incluidas las respuestas públicas del bot) nunca disparan nada.
@@ -553,7 +566,7 @@ function chaski_mensaje(string $cuenta, array $m): void
     }
     $uid = (string) ($m['sender']['id'] ?? '');
     $texto = (string) ($msg['text'] ?? '');
-    if ($uid === '' || $uid === $cuenta || $texto === '') {
+    if ($uid === '' || $uid === $cuenta || $texto === '' || !chaski_id_valido($uid)) {
         return;
     }
     foreach (chaski_reglas() as $r) {

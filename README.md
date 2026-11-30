@@ -103,6 +103,7 @@ chaski-app/datos/                 created on install: secrets, rules, log (never
 
 - `'home_url' => 'https://your-site.com/chaski/'` — the root of the subdomain redirects there (otherwise it shows "Running.").
 - `'panel_lang' => 'ru'` — default language of the panel (`en`, `ru`, `es`); each visitor can switch it.
+- `'ip_header' => 'HTTP_X_REAL_IP'` — only if your hosting puts the visitor's IP in a proxy header; by default CHASKI uses REMOTE_ADDR, which cannot be faked.
 
 ### nginx
 
