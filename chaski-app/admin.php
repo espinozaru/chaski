@@ -276,8 +276,9 @@ function adm_shell(string $activa, string $titulo, string $contenido, int $regla
     $reglas = adm_reglas_crudas();
     $item = static fn (string $href, string $key, string $icon, string $label, string $extra = '') =>
         '<a href="' . $href . '"' . ($activa === $key ? ' class="on" aria-current="page"' : '') . '>' . adm_icon($icon) . '<span>' . $label . '</span>' . $extra . '</a>';
+    // en el menú, las 10 últimas (las más nuevas arriba); si hay más, «ver todo» lleva a la lista completa (Denis, 30.11.2026)
     $lista = '';
-    foreach ($reglas as $i => $r) {
+    foreach (array_slice(array_reverse($reglas, true), 0, 10, true) as $i => $r) {
         $on = (bool) ($r['activa'] ?? true);
         $lista .= '<a href="/admin/regla?i=' . $i . '"' . ($i === $reglaActiva ? ' class="on"' : '') . ' title="' . adm_e((string) ($r['nombre'] ?? '')) . '"><span class="dot' . ($on ? ' on' : '') . '"></span>' . adm_e((string) ($r['nombre'] ?? '—')) . '</a>';
     }
@@ -287,7 +288,7 @@ function adm_shell(string $activa, string $titulo, string $contenido, int $regla
         . '<nav class="nav">'
         . $item('/admin/', 'home', 'overview', t('Overview'))
         . $item('/admin/reglas', 'reglas', 'rules', t('Rules'), '<span class="count">' . count($reglas) . '</span>')
-        . ($lista !== '' ? '<div class="rules">' . $lista . '</div>' : '')
+        . ($lista !== '' ? '<div class="rules">' . $lista . (count($reglas) > 10 ? '<a href="/admin/reglas" style="color:var(--accent-light)">' . t('See all') . ' →</a>' : '') . '</div>' : '')
         . $item('/admin/probar', 'probar', 'test', t('Test'))
         . $item('/admin/registro', 'registro', 'log', t('Log'))
         . $item('/admin/conexion', 'conexion', 'link', t('Connect to Meta'))

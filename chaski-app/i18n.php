@@ -19,6 +19,7 @@ return [
         'No active rule matches this text.' => 'No active auto-reply matches this text.',
     ],
     'ru' => [
+        'See all' => 'Смотреть все',
         'Help' => 'Помощь',
         'Glossary' => 'Глоссарий',
         'What you need to know' => 'Что нужно знать',
@@ -153,6 +154,7 @@ return [
         'Copy' => 'Копировать',
     ],
     'es' => [
+        'See all' => 'Ver todo',
         'Help' => 'Ayuda',
         'Glossary' => 'Glosario',
         'What you need to know' => 'Qué necesitas saber',
